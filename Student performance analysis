@@ -1,0 +1,33 @@
+
+name = input("Enter student name: ")
+
+subjects = ["Python", "Maths", "Physics", "English"]
+marks = {}
+
+for subject in subjects:
+    marks[subject] = int(input("Enter marks in " + subject + ": "))
+
+average = sum(marks.values()) / len(subjects)
+
+if average >= 90:
+    grade = "A"
+elif average >= 75:
+    grade = "B"
+elif average >= 60:
+    grade = "C"
+elif average >= 40:
+    grade = "D"
+else:
+    grade = "F"
+
+print("\n--- Student Performance Report ---")
+print("Name:", name)
+
+for subject, mark in marks.items():
+    print(subject, ":", mark)
+
+    if mark < 40:
+        print("Weak subject:", subject)
+
+print("Average:", average)
+print("Grade:", grade)
